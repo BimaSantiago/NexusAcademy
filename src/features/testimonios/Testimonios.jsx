@@ -1,6 +1,6 @@
 import Section from '../../shared/ui/Section'
 import Reveal from '../../shared/ui/Reveal'
-import { photo } from '../../shared/lib/photos'
+import { avatar } from '../../shared/lib/photos'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
@@ -9,42 +9,48 @@ const testimonios = [
   {
     nombre: 'María López',
     rol: 'Ingeniería Civil, UNAM',
-    seed: 'alumna-maria',
+    gender: 'women',
+    foto: 68,
     aceptado: 'UNAM',
     texto: 'Llegué reprobando Cálculo y salí resolviendo integrales por gusto. La intuición lo cambió todo.',
   },
   {
     nombre: 'Jorge Ramírez',
     rol: 'Medalla Olimpiada de Matemáticas',
-    seed: 'alumno-jorge',
+    gender: 'men',
+    foto: 32,
     aceptado: 'OMM Nacional',
     texto: 'Los problemas retadores y las mentorías me prepararon para competir a nivel nacional.',
   },
   {
     nombre: 'Ana Torres',
     rol: 'Actuaría, egresada',
-    seed: 'alumna-ana',
+    gender: 'women',
+    foto: 44,
     aceptado: 'ITAM',
     texto: 'Estadística y probabilidad dejaron de ser fórmulas sueltas: hoy modelo datos con seguridad.',
   },
   {
     nombre: 'Diego Herrera',
     rol: 'Ingeniería en Software, IPN',
-    seed: 'alumno-diego',
+    gender: 'men',
+    foto: 75,
     aceptado: 'IPN',
     texto: 'Pasé del pizarrón al código: los métodos numéricos me abrieron la puerta a programar de verdad.',
   },
   {
     nombre: 'Sofía Bandera',
     rol: 'Física, egresada',
-    seed: 'alumna-sofia',
+    gender: 'women',
+    foto: 21,
     aceptado: 'UAM',
     texto: 'Entender la física desde el modelo y no la memoria me dio confianza para toda la carrera.',
   },
   {
     nombre: 'Luis Cabrera',
     rol: 'Admisión a Ingeniería',
-    seed: 'alumno-luis',
+    gender: 'men',
+    foto: 51,
     aceptado: 'Tec de Monterrey',
     texto: 'Los simulacros cronometrados fueron clave: llegué al examen tranquilo y quedé en mi primera opción.',
   },
@@ -85,7 +91,7 @@ export default function Testimonios() {
               <CardFooter className="flex-wrap gap-3">
                 <Avatar>
                   <AvatarImage
-                    src={photo(t.seed, 96, 96)}
+                    src={avatar(t.gender, t.foto)}
                     alt={`Retrato de ${t.nombre}`}
                     loading="lazy"
                   />

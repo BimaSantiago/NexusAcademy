@@ -1,5 +1,6 @@
 import Section from '../../shared/ui/Section'
 import Reveal from '../../shared/ui/Reveal'
+import { photo } from '../../shared/lib/photos'
 import {
   Table,
   TableHeader,
@@ -29,14 +30,20 @@ const programas = [
 const modulos = [
   {
     titulo: 'Cálculo Avanzado',
+    keywords: 'calculus,mathematics',
+    alt: 'Ecuaciones de cálculo escritas en un pizarrón',
     temas: ['Límites y continuidad', 'Derivadas y aplicaciones', 'Integrales y series', 'Ecuaciones diferenciales'],
   },
   {
     titulo: 'Física Clásica',
+    keywords: 'physics,science',
+    alt: 'Experimento de física en un laboratorio',
     temas: ['Cinemática y dinámica', 'Trabajo y energía', 'Electromagnetismo', 'Laboratorio aplicado'],
   },
   {
     titulo: 'Talleres de Admisión',
+    keywords: 'exam,study',
+    alt: 'Estudiante resolviendo un examen escrito',
     temas: ['Razonamiento matemático', 'Simulacros cronometrados', 'Estrategias de examen', 'Retroalimentación 1 a 1'],
   },
 ]
@@ -79,7 +86,13 @@ export default function Servicios() {
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {modulos.map((m, i) => (
           <Reveal key={m.titulo} delay={i * 90}>
-            <Card className="card-glow h-full">
+            <Card className="card-glow h-full overflow-hidden pt-0">
+              <img
+                src={photo(m.keywords, 400, 240)}
+                alt={m.alt}
+                loading="lazy"
+                className="aspect-[5/3] w-full object-cover"
+              />
               <CardHeader>
                 <CardTitle className="text-lg">{m.titulo}</CardTitle>
               </CardHeader>

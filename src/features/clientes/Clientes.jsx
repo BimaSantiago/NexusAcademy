@@ -3,12 +3,12 @@ import Reveal from '../../shared/ui/Reveal'
 import { photo } from '../../shared/lib/photos'
 
 const aliados = [
-  { nombre: 'Facultad de Ingeniería', seed: 'logo-fi' },
-  { nombre: 'Olimpiada Mexicana de Matemáticas', seed: 'logo-omm' },
-  { nombre: 'Colegio de Actuarios', seed: 'logo-actuarios' },
-  { nombre: 'InnovaLab', seed: 'logo-innovalab' },
-  { nombre: 'CONACYT', seed: 'logo-conacyt' },
-  { nombre: 'TechBridge', seed: 'logo-techbridge' },
+  { nombre: 'Facultad de Ingeniería', lock: 11 },
+  { nombre: 'Olimpiada Mexicana de Matemáticas', lock: 12 },
+  { nombre: 'Colegio de Actuarios', lock: 13 },
+  { nombre: 'InnovaLab', lock: 14 },
+  { nombre: 'CONACYT', lock: 15 },
+  { nombre: 'TechBridge', lock: 16 },
 ]
 
 export default function Clientes() {
@@ -29,7 +29,7 @@ export default function Clientes() {
             className="surface card-glow group flex flex-col items-center gap-3 p-5"
           >
             <img
-              src={photo(a.seed, 120, 120, { grayscale: true })}
+              src={photo('logo,technology', 120, 120, { grayscale: true, lock: a.lock })}
               alt={`Logotipo de ${a.nombre}`}
               loading="lazy"
               className="size-16 rounded-full object-cover opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"

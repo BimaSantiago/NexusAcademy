@@ -10,14 +10,14 @@ import {
 } from '@/components/ui/dialog'
 
 const fotos = [
-  { seed: 'aula-pizarron', alt: 'Clase de cálculo frente al pizarrón' },
-  { seed: 'laboratorio-fisica', alt: 'Laboratorio de física con estudiantes' },
-  { seed: 'estudio-grupal', alt: 'Sesión de estudio grupal en la biblioteca' },
-  { seed: 'mentoria-uno', alt: 'Mentoría personalizada uno a uno' },
-  { seed: 'sala-computo', alt: 'Sala de cómputo para métodos numéricos' },
-  { seed: 'concurso-mate', alt: 'Alumnos en un concurso de matemáticas' },
-  { seed: 'guias-estudio', alt: 'Guías y material de estudio impreso' },
-  { seed: 'graduacion-nexus', alt: 'Ceremonia de graduación de egresados' },
+  { keywords: 'classroom,blackboard', alt: 'Clase de cálculo frente al pizarrón' },
+  { keywords: 'physics,laboratory', alt: 'Laboratorio de física con estudiantes' },
+  { keywords: 'library,students', alt: 'Sesión de estudio grupal en la biblioteca' },
+  { keywords: 'teacher,student', alt: 'Mentoría personalizada uno a uno' },
+  { keywords: 'computer,lab', alt: 'Sala de cómputo para métodos numéricos' },
+  { keywords: 'mathematics,competition', alt: 'Alumnos en un concurso de matemáticas' },
+  { keywords: 'books,notes', alt: 'Guías y material de estudio impreso' },
+  { keywords: 'graduation,students', alt: 'Ceremonia de graduación de egresados' },
 ]
 
 export default function Galeria() {
@@ -30,12 +30,12 @@ export default function Galeria() {
     >
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {fotos.map((f, i) => (
-          <Reveal key={f.seed} variant="scale" delay={i * 60}>
+          <Reveal key={f.keywords} variant="scale" delay={i * 60}>
             <Dialog>
               <DialogTrigger asChild>
                 <figure className="surface card-glow group m-0 cursor-pointer overflow-hidden p-0">
                   <img
-                    src={photo(f.seed, 500, 400)}
+                    src={photo(f.keywords, 500, 400)}
                     alt={f.alt}
                     loading="lazy"
                     className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -51,7 +51,7 @@ export default function Galeria() {
                   Imagen ampliada de la galería de NexusAcademy: {f.alt}
                 </DialogDescription>
                 <img
-                  src={photo(f.seed, 1000, 750)}
+                  src={photo(f.keywords, 1000, 750)}
                   alt={f.alt}
                   className="w-full rounded-lg object-contain"
                 />
@@ -70,10 +70,13 @@ export default function Galeria() {
             Video institucional
           </h3>
           <div className="surface glow overflow-hidden p-2">
+            {/* ID de YouTube reemplazable por el video definitivo */}
             <iframe
-              src="https://www.youtube.com/embed/WUvTyaaNkzM"
+              src="https://www.youtube-nocookie.com/embed/WUvTyaaNkzM"
               title="Video institucional de NexusAcademy: la esencia de las matemáticas"
               allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
               className="aspect-video w-full rounded-xl"
             ></iframe>
           </div>
@@ -83,10 +86,13 @@ export default function Galeria() {
             Clase muestra: Física
           </h3>
           <div className="surface glow overflow-hidden p-2">
+            {/* ID de YouTube reemplazable por el video definitivo */}
             <iframe
-              src="https://www.youtube.com/embed/b1t41Q3xRM8"
+              src="https://www.youtube-nocookie.com/embed/b1t41Q3xRM8"
               title="Clase muestra de física en NexusAcademy"
               allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
               className="aspect-video w-full rounded-xl"
             ></iframe>
           </div>

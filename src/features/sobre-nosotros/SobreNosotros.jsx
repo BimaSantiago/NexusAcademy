@@ -53,7 +53,7 @@ export default function SobreNosotros() {
 
         <Reveal variant="right" className="surface glow overflow-hidden p-2">
           <img
-            src={photo('aula-nexus', 640, 480)}
+            src={photo('classroom,blackboard,mathematics', 640, 480)}
             alt="Estudiantes resolviendo ejercicios frente a un pizarrón en las instalaciones de NexusAcademy"
             loading="lazy"
             className="aspect-[4/3] w-full rounded-xl object-cover"
